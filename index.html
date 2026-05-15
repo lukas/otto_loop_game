@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Zoom Loop!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="scene" aria-label="Loop playground">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="cloud c1" aria-hidden="true"></div>
+      <div class="cloud c2" aria-hidden="true"></div>
+
+      <div class="hud">
+        <p class="title">Tap for sparkles!</p>
+      </div>
+
+      <canvas id="canvas" width="960" height="540" aria-hidden="true"></canvas>
+
+      <aside class="voice-dock" id="voice-dock" hidden aria-label="ElevenLabs voice assistant">
+        <button type="button" class="voice-mic" id="voice-mic" aria-label="Hold to speak" aria-pressed="false">
+          <span class="voice-dot" aria-hidden="true"></span>
+          <span class="voice-mic-text"><span id="voice-mic-label">Voice</span></span>
+        </button>
+        <p class="voice-last" id="voice-last"></p>
+      </aside>
+
+      <p class="sr-only">
+        Tap or click anywhere while the wagon rolls along the rails. Gentle colors and motion for little kids.
+      </p>
+    </main>
+    <script src="game.js"></script>
+    <script src="voice.js"></script>
+  </body>
+</html>

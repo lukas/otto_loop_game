@@ -17,6 +17,8 @@ const MIME = {
   ".svg": "image/svg+xml",
 };
 
+const CLIENT_ASSETS = new Set(["index.html", "styles.css", "game.js", "voice.js"]);
+
 function loadDotEnv() {
   const p = path.join(ROOT, ".env");
   if (!fs.existsSync(p)) return;
@@ -78,10 +80,12 @@ function readJsonBody(req, maxBytes) {
 
 function safeStaticPath(urlPath) {
   const rel = urlPath === "/" ? "index.html" : urlPath.slice(1);
-  const norm = path.normalize(rel).replace(/^(\.\.(\/|\\|$))+/, "");
-  const fp = path.join(ROOT, norm);
-  if (!fp.startsWith(ROOT)) return null;
-  return fp;
+  const norm = path.posix.normalize(`/${rel}`).slice(1);
+
+  // Runtime config and server files live beside the browser assets, so static
+  // routing is intentionally explicit about what may be served.
+  if (!CLIENT_ASSETS.has(norm)) return null;
+  return path.join(ROOT, norm);
 }
 
 async function elevenSpeak(text) {
